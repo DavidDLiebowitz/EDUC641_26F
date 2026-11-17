@@ -4,7 +4,7 @@
     <title>Examining Relationships of Continuous Variables</title>
     <meta charset="utf-8" />
     <meta name="author" content="David D. Liebowitz" />
-    <script src="EDUC641_15_regression2_files/header-attrs-2.20/header-attrs.js"></script>
+    <script src="EDUC641_15_regression2_files/header-attrs-2.31/header-attrs.js"></script>
     <link href="EDUC641_15_regression2_files/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="EDUC641_15_regression2_files/remark-css-0.0.1/uo.css" rel="stylesheet" />
     <link href="EDUC641_15_regression2_files/remark-css-0.0.1/ki-fonts.css" rel="stylesheet" />
@@ -33,7 +33,7 @@ class: center, middle, inverse, title-slide
 
 # Roadmap
 
-&lt;img src="Roadmap_4.png" width="90%" style="display: block; margin: auto;" /&gt;
+&lt;img src="Roadmap_4.png" alt="" width="90%" style="display: block; margin: auto;" /&gt;
 
                                                        
 ---
@@ -78,11 +78,11 @@ class: middle, inverse
 # A reminder of our relationship
 
 
-```r
+``` r
 biv &lt;- ggplot(data = who, aes(x = schooling, y = life_expectancy)) + 
         geom_point() 
 ```
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-4-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-4-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # The results of our linear fit
@@ -119,7 +119,7 @@ $$
 # Fitted values
 
 Can substitute values for the "predictor" `\((SCHOOLING)\)` into the fitted equation to compute the *predicted* values of `\(LIFE\_EXPECTANCY\)`. 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-6-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-6-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 --
 
@@ -130,13 +130,13 @@ Can do this for our old friend Chile ... and all others...
 
 So we can re-construct the line of best fit from the fitted values:
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-7-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-7-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Fitted values
 
 Note that the fitted line always goes through the average of the predictors
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-8-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-8-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # The regression equation
@@ -269,14 +269,14 @@ What is the probability that we would have gotten a slope value of 2.23 (or a mo
 ...
 ```
 
-Here, the *p*-value for the `\(\frac{LIFE\_EXPECTANCY}{SCHOOLING}\)` regression slope is `\(&lt;0.0001\)` (in fact, `\(&lt;2^{-16}\)`). 
+Here, the *p*-value for the `\(\frac{LIFE\_EXPECTANCY}{SCHOOLING}\)` regression slope is `\(&lt;0.0001\)` (in fact, `\(&lt;2\times10^{-16}\)`). 
 
-With an alpha-threshold of 0.05, `\(2^{-16}\)` is definitely less than 0.05. Thus, we reject the null hypothesis that there is no relationship  between `\(LIFE\_EXPECTANCY\)` and `\(SCHOOLING\)`, on average in the population.
+With an alpha-threshold of 0.05, `\(2\times10^{-16}\)` is definitely less than 0.05. Thus, we reject the null hypothesis that there is no relationship  between `\(LIFE\_EXPECTANCY\)` and `\(SCHOOLING\)`, on average in the population.
 
 ---
 # Writing it up
 .pull-left[
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-11-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-11-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
@@ -302,7 +302,7 @@ class: middle, inverse
 .pull-left[
 .small[
 Things people should probably know:
-- Number of observations (N)
+- Number of observations (`\(N\)`)
 - Mean of continuous variables
 - Measure of variance of continuous variables (probably *SD*)
 - Count/proportion of values for categorical variables
@@ -330,7 +330,7 @@ Things people might need to know:
 
 
 
-```r
+``` r
 library(modelsummary)
 datasummary_skim(who1)
 ```
@@ -377,12 +377,12 @@ datasummary_skim(who1)
 
 ### A descriptive table (Table 1):
 
-```r
+``` r
 names(who1) &lt;- c("Region", "Status", "Schooling (Yrs)", 
                                   "Life Expectancy (Yrs)")
 datasummary_skim(who1,
-                 fun_numeric = list(Mean = Mean, SD = SD, Min = Min,
-                                    Median = Median, Max = Max))
+                 fun_numeric = list(Mean = Mean, SD = SD, Minimum = Min,
+                                    Median = Median, Maximum = Max))
 ```
 
 &lt;table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;"&gt;
@@ -391,9 +391,9 @@ datasummary_skim(who1,
    &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Mean &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; SD &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Min &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Minimum &lt;/th&gt;
    &lt;th style="text-align:left;"&gt; Median &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Max &lt;/th&gt;
+   &lt;th style="text-align:left;"&gt; Maximum &lt;/th&gt;
   &lt;/tr&gt;
  &lt;/thead&gt;
 &lt;tbody&gt;
@@ -422,14 +422,14 @@ datasummary_skim(who1,
 
 Saving it to a Word table:
 
-```r
+``` r
 datasummary_skim(who1, 
-                 fun_numeric = list(Mean = Mean, SD = SD, Min = Min,
-                                    Median = Median, Max = Max),
+                 fun_numeric = list(Mean = Mean, SD = SD, Minimum = Min,
+                                    Median = Median, Maximum = Max),
                  output = "table.docx")
 ```
 
-&gt; Need to `install.packages("pandoc")` first
+&gt; Need to `install.packages("flextable")` first
 
 
 ---
@@ -439,7 +439,7 @@ datasummary_skim(who1,
 Numeric variables by a categorical variable
 
 
-```r
+``` r
 # Tell R to cut by a given variable
 datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
                     data = who1)
@@ -470,7 +470,7 @@ datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
    &lt;td style="text-align:right;"&gt; 1.6 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 12.2 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 2.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; -4.3 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; −4.3 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 0.4 &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
@@ -479,7 +479,7 @@ datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
    &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 69.9 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 7.3 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; -11.0 &lt;/td&gt;
+   &lt;td style="text-align:right;"&gt; −11.0 &lt;/td&gt;
    &lt;td style="text-align:right;"&gt; 0.9 &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;
@@ -491,56 +491,10 @@ datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
 
 ---
 # (Re)producing beautiful results
-### A descriptive table (Table 1):
-
-Numeric variables by a categorical variable
-
-
-```r
-datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
-                    dinm = F, # drop the diff-in-means
-                    data = who1)
-```
-
-&lt;table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;"&gt;
- &lt;thead&gt;
-&lt;tr&gt;
-&lt;th style="empty-cells: hide;border-bottom:hidden;" colspan="1"&gt;&lt;/th&gt;
-&lt;th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="2"&gt;&lt;div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; "&gt;Developed (N=29)&lt;/div&gt;&lt;/th&gt;
-&lt;th style="border-bottom:hidden;padding-bottom:0; padding-left:3px;padding-right:3px;text-align: center; " colspan="2"&gt;&lt;div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; "&gt;Developing (N=144)&lt;/div&gt;&lt;/th&gt;
-&lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Mean &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Std. Dev. &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Mean &lt;/th&gt;
-   &lt;th style="text-align:right;"&gt; Std. Dev. &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Schooling (Yrs) &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 16.5 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 1.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 12.2 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 2.5 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Life Expectancy (Yrs) &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 80.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 3.6 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 69.9 &lt;/td&gt;
-   &lt;td style="text-align:right;"&gt; 7.3 &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
----
-# (Re)producing beautiful results
 
 ### A regression output table (Table 2)
 
-```r
+``` r
 modelsummary(fit)
 ```
 
@@ -590,7 +544,11 @@ modelsummary(fit)
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Log.Lik. &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; -508.687 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; −508.687 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; F &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 343.509 &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; RMSE &lt;/td&gt;
@@ -613,7 +571,7 @@ People should know:
 - Estimate of the intercept and coefficient(s)
 - Uncertainty in estimates of the intercept and coefficient(s)
 - Number of observations
-- `\(R^2\)` (we'll learn about this later)
+- `\(F\)`-statistic and `\(R^2\)` (we'll learn about these later)
 
 Convention in most outlets to provide asterisks denoting conventional alpha thresholds (debatably helpful).
 
@@ -623,7 +581,7 @@ Convention in most outlets to provide asterisks denoting conventional alpha thre
 
 ### A regression output table (Table 2)
 
-```r
+``` r
 modelsummary(fit, stars=T,
              gof_omit = "Adj.|AIC|BIC|RMSE|Log",
              coef_rename = c("schooling" = "Yrs. Schooling"))
@@ -661,6 +619,10 @@ modelsummary(fit, stars=T,
    &lt;td style="text-align:left;"&gt; R2 &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; 0.668 &lt;/td&gt;
   &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; F &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 343.509 &lt;/td&gt;
+  &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;tfoot&gt;&lt;tr&gt;&lt;td style="padding: 0; " colspan="100%"&gt;
 &lt;sup&gt;&lt;/sup&gt; + p &amp;lt; 0.1, * p &amp;lt; 0.05, ** p &amp;lt; 0.01, *** p &amp;lt; 0.001&lt;/td&gt;&lt;/tr&gt;&lt;/tfoot&gt;
@@ -673,7 +635,7 @@ modelsummary(fit, stars=T,
 
 Saving it to a Word table:
 
-```r
+``` r
 modelsummary(fit, 
              stars=T,
              gof_omit = "Adj.|AIC|BIC|RMSE|Log",
@@ -687,18 +649,18 @@ class: middle, inverse
 
 # A gentle introduction to bivariate regression:  
 
-## Residual analysis
+## Residual analysis and regression assumptions
 
 ---
 # Residual analysis
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-23-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-22-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 Our fitted regression line contains the "predicted" values of *LIFE_EXPECTANCY* for each value of *SCHOOLING*. But almost all of the "actual" values of *LIFE_EXPECTANCY* lie off the actual line regression line.
 
 ---
 # An example: Chile
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-24-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-23-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 Observed values for Chile: `\(LIFE\_EXPECTANCY = 85\)`; `\(SCHOOLING = 16.3\)` &lt;br&gt;
 Predicted value of *LIFE_EXPECTANCY* for Chile:
@@ -710,7 +672,7 @@ $$
 $$
 ---
 # An example: Chile
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-25-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-24-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 `\(\hat{LIFE\_EXPECTANCY} = 79.20\)` &lt;br&gt;
 Actual life expectancy = 85
 
@@ -720,7 +682,7 @@ Actual life expectancy = 85
 
 ---
 # Now Egypt
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-26-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-25-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 Observed values for Egypt: `\(LIFE\_EXPECTANCY = 79\)`; `\(SCHOOLING = 13.1\)` &lt;br&gt;
 
 .blue[Can you calculate the predicted value of *LIFE_EXPECTANCY* for Egypt and compare it to the observed?]
@@ -734,12 +696,18 @@ Observed values for Egypt: `\(LIFE\_EXPECTANCY = 79\)`; `\(SCHOOLING = 13.1\)` &
 - Represent individual deviations from average trend
 - Tell us about values of the outcome after taking into account ("adjusting for") the predictor
  + In this case, tell us whether countries have better or worse life expectancies, given their average years of schooling
+- Can inform us as to whether our fit satisfies central assumptions of linear models:
+ + Residual normality
+ + Linearity
+ + .grey-light[Residual homoscedasticity]
+ + .grey-light[Residual independence]
+ + .grey-light[No measurement error]
  
 ---
 # Residual analysis
 
 
-```r
+``` r
 fit &lt;- lm(life_expectancy ~ schooling, data=who)
 
 # predict asks for the predicted values
@@ -749,13 +717,13 @@ who$predict &lt;- predict(fit)
 who$resid &lt;- residuals(fit)
 ```
 
-We can now treat these residual and predicted values as new variables in our dataset and examine using all the other univariate and multivariate analysis tools we have.
+We can now treat these residual and predicted values as new variables in our dataset and examine them using all the other univariate and multivariate analysis tools we have.
 
 ---
 # Examining the residuals
 
 
-```r
+``` r
 summary(who$resid)
 ```
 
@@ -770,7 +738,7 @@ summary(who$resid)
 --
 
 
-```r
+``` r
 sd(who$resid)
 ```
 
@@ -789,11 +757,11 @@ sd(who$resid)
 For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**
 
 
-```r
+``` r
 boxplot(resid(fit))
 ```
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-30-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-29-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 --
 A few outliers, but we seem to be doing ok...
@@ -803,9 +771,9 @@ A few outliers, but we seem to be doing ok...
 
 For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**&lt;sup&gt;1&lt;/sup&gt;
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-31-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-30-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
-.footnote[[1] We have solutions if they are not which we will learn about in EDUC 643. ]
+.footnote[[1] We have solutions if they are not which we will learn about in EDUC 643. Note that there are other assumptions we have made that we will continue to learn about also in EDUC 643. ]
 --
 Pretty good, pretty good...
 
@@ -816,30 +784,34 @@ Pretty good, pretty good...
 ---
 # Residual vs. fitted plot 
 
-For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-32-1.svg" style="display: block; margin: auto;" /&gt;
+We can also use use residuals to examine one of the core assumptions we have made in characterizing the relationship between two variables. Namely, that the relationship is best summarized by a straight line (i.e., .red-pink[**linearity**])
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-31-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
-Key assumption checks for normality:
+.small[
+Key assumption checks for linearity:
 - The residuals "bounce randomly" around the 0 line. 
-- The residuals could be roughly contained within a rectangle around the 0 line. 
-- No one residual "stands out" from the basic random pattern of residuals.
+- There are no "holes" or "voids" in the symmetry around the 0 line.
+- The residuals can be roughly contained within a rectangle around the 0 line. 
+]
 
 ---
 # Residual vs. fitted plot
 
-For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-33-1.svg" style="display: block; margin: auto;" /&gt;
+We can also use use residuals to examine one of the core assumptions we have made in characterizing the relationship between two variables. Namely, that the relationship is best summarized by a straight line (i.e., .red-pink[**linearity**])
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-32-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
-Key assumption checks for normality:
+.small[
+Key assumption checks for linearity:
 - The residuals "bounce randomly" around the 0 line. 
-- The residuals could be roughly contained within a rectangle around the 0 line. 
-- No one residual "stands out" from the basic random pattern of residuals.
+- There are no "holes" or "voids" in the symmetry around the 0 line.
+- The residuals can be roughly contained within a rectangle around the 0 line.
+]
 
 ---
 # Implementing residual v. fitted
 
 
-```r
+``` r
 ggplot(who, aes(x = predict, y = resid)) + 
          geom_point() +
   geom_hline(yintercept = 0, color = "red", linetype="dashed") +
@@ -848,7 +820,7 @@ ggplot(who, aes(x = predict, y = resid)) +
   theme_minimal(base_size = 16)
 ```
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-34-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-33-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Writing it up
@@ -860,7 +832,7 @@ ggplot(who, aes(x = predict, y = resid)) +
  &lt;thead&gt;
   &lt;tr&gt;
    &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
-   &lt;th style="text-align:center;"&gt; &amp;amp;nbsp;(1) &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt;  (1) &lt;/th&gt;
   &lt;/tr&gt;
  &lt;/thead&gt;
 &lt;tbody&gt;
@@ -888,6 +860,10 @@ ggplot(who, aes(x = predict, y = resid)) +
    &lt;td style="text-align:left;"&gt; R2 &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; 0.668 &lt;/td&gt;
   &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; F &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 343.509 &lt;/td&gt;
+  &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;tfoot&gt;
 &lt;tr&gt;&lt;td style="padding: 0; " colspan="100%"&gt;
@@ -900,9 +876,9 @@ ggplot(who, aes(x = predict, y = resid)) +
 ---
 # Writing it up II
 
-&gt; .small[An analysis of the residuals from our fitted model suggests that our regression assumptions are reasonably well met and we have appropriately characterized the relationship between schooling and life expectancy. Despite the presence of a few outliers, our residuals are roughly symmetrically distributed around 0. As we note in Appendix Figure A1, our fitted regression does seem to underpredict life expectancy for very low levels of schooling.]
+&gt; .small[An analysis of the residuals from our fitted model suggests that our regression assumption of linearity and residual normality are reasonably well met and we have appropriately characterized the relationship between schooling and life expectancy. As we note in Appendix Figure A1, our fitted regression does seem to underpredict life expectancy for very low levels of schooling; however, generally our residuals are roughly symmetrically distributed around 0.]
 
-&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-36-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_15_regression2_files/figure-html/unnamed-chunk-35-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Key takeaways
@@ -943,22 +919,22 @@ class: middle, inverse
 # To Dos
 
 ### Reading
-- LSWR Chapter 15.1 and 15.2: bivariate regression by **Nov. 21**
+- LSWR Chapter 15.1 and 15.2: bivariate regression by **Nov. 19**
 
 ### Assignments
-- Quiz #5 due **November 27** at 5pm
-- Assignment #4 due **December 2** at 11:59PM
-- Final assignment due **December 11** at 4:59PM
+- Quiz #5 due **November 25** at 12pm (noon)
+- Assignment #4 due Nov. 30 at 11:59PM
+- Final assignment due **December 8** at 11:59PM
 
-### No lab on 11/27 or 11/28! Lab replaces class on 11/26!
+### No lab on 11/25 or 11/26! Lab replaces class on 11/24!
 
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
 <script>var slideshow = remark.create({
-"highlightStyle": "github",
-"highlightLines": true,
-"countIncrementalSlides": false
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
 });
 if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
   window.dispatchEvent(new Event('resize'));

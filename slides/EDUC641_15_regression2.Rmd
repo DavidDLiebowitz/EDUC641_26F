@@ -343,9 +343,9 @@ summary(fit)
 summary(fit)
 ```
 
-Here, the *p*-value for the $\frac{LIFE\_EXPECTANCY}{SCHOOLING}$ regression slope is $<0.0001$ (in fact, $<2^{-16}$). 
+Here, the *p*-value for the $\frac{LIFE\_EXPECTANCY}{SCHOOLING}$ regression slope is $<0.0001$ (in fact, $<2\times10^{-16}$). 
 
-With an alpha-threshold of 0.05, $2^{-16}$ is definitely less than 0.05. Thus, we reject the null hypothesis that there is no relationship  between $LIFE\_EXPECTANCY$ and $SCHOOLING$, on average in the population.
+With an alpha-threshold of 0.05, $2\times10^{-16}$ is definitely less than 0.05. Thus, we reject the null hypothesis that there is no relationship  between $LIFE\_EXPECTANCY$ and $SCHOOLING$, on average in the population.
 
 ---
 # Writing it up
@@ -384,7 +384,7 @@ class: middle, inverse
 .pull-left[
 .small[
 Things people should probably know:
-- Number of observations (N)
+- Number of observations ($N$)
 - Mean of continuous variables
 - Measure of variance of continuous variables (probably *SD*)
 - Count/proportion of values for categorical variables
@@ -427,8 +427,8 @@ datasummary_skim(who1)
 names(who1) <- c("Region", "Status", "Schooling (Yrs)", 
                                   "Life Expectancy (Yrs)")
 datasummary_skim(who1,
-                 fun_numeric = list(Mean = Mean, SD = SD, Min = Min,
-                                    Median = Median, Max = Max))
+                 fun_numeric = list(Mean = Mean, SD = SD, Minimum = Min,
+                                    Median = Median, Maximum = Max))
 ```
 
 ---
@@ -438,12 +438,12 @@ datasummary_skim(who1,
 Saving it to a Word table:
 ```{r, echo=T}
 datasummary_skim(who1, 
-                 fun_numeric = list(Mean = Mean, SD = SD, Min = Min,
-                                    Median = Median, Max = Max),
+                 fun_numeric = list(Mean = Mean, SD = SD, Minimum = Min,
+                                    Median = Median, Maximum = Max),
                  output = "table.docx")
 ```
 
-> Need to `install.packages("pandoc")` first
+> Need to `install.packages("flextable")` first
 
 
 ---
@@ -461,18 +461,6 @@ datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
 --
 
 .blue[***Can you imagine when this might be an especially useful set of descriptive statistics to produce?***]
-
----
-# (Re)producing beautiful results
-### A descriptive table (Table 1):
-
-Numeric variables by a categorical variable
-
-```{r, echo=T}
-datasummary_balance(`Schooling (Yrs)`+ `Life Expectancy (Yrs)` ~ Status,
-                    dinm = F, # drop the diff-in-means
-                    data = who1)
-```
 
 ---
 # (Re)producing beautiful results
@@ -501,7 +489,7 @@ People should know:
 - Estimate of the intercept and coefficient(s)
 - Uncertainty in estimates of the intercept and coefficient(s)
 - Number of observations
-- $R^2$ (we'll learn about this later)
+- $F$-statistic and $R^2$ (we'll learn about these later)
 
 Convention in most outlets to provide asterisks denoting conventional alpha thresholds (debatably helpful).
 
@@ -543,7 +531,7 @@ class: middle, inverse
 
 # A gentle introduction to bivariate regression:  
 
-## Residual analysis
+## Residual analysis and regression assumptions
 
 ---
 # Residual analysis
@@ -626,6 +614,12 @@ Observed values for Egypt: $LIFE\_EXPECTANCY = 79$; $SCHOOLING = 13.1$ <br>
 - Represent individual deviations from average trend
 - Tell us about values of the outcome after taking into account ("adjusting for") the predictor
  + In this case, tell us whether countries have better or worse life expectancies, given their average years of schooling
+- Can inform us as to whether our fit satisfies central assumptions of linear models:
+ + Residual normality
+ + Linearity
+ + .grey-light[Residual homoscedasticity]
+ + .grey-light[Residual independence]
+ + .grey-light[No measurement error]
  
 ---
 # Residual analysis
@@ -640,7 +634,7 @@ who$predict <- predict(fit)
 who$resid <- residuals(fit)
 ```
 
-We can now treat these residual and predicted values as new variables in our dataset and examine using all the other univariate and multivariate analysis tools we have.
+We can now treat these residual and predicted values as new variables in our dataset and examine them using all the other univariate and multivariate analysis tools we have.
 
 ---
 # Examining the residuals
@@ -686,7 +680,7 @@ ggplot(who, aes(x = resid)) +
     theme_minimal(base_size = 16)
 ```
 
-.footnote[[1] We have solutions if they are not which we will learn about in EDUC 643. ]
+.footnote[[1] We have solutions if they are not which we will learn about in EDUC 643. Note that there are other assumptions we have made that we will continue to learn about also in EDUC 643. ]
 --
 Pretty good, pretty good...
 
@@ -697,7 +691,7 @@ Pretty good, pretty good...
 ---
 # Residual vs. fitted plot 
 
-For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**
+We can also use use residuals to examine one of the core assumptions we have made in characterizing the relationship between two variables. Namely, that the relationship is best summarized by a straight line (i.e., .red-pink[**linearity**])
 ```{r, echo=F, fig.height=4.5}
 ggplot(who, aes(x = predict, y = resid)) + 
          geom_point() +
@@ -707,15 +701,17 @@ ggplot(who, aes(x = predict, y = resid)) +
     theme_minimal(base_size = 16)
 ```
 
-Key assumption checks for normality:
+.small[
+Key assumption checks for linearity:
 - The residuals "bounce randomly" around the 0 line. 
-- The residuals could be roughly contained within a rectangle around the 0 line. 
-- No one residual "stands out" from the basic random pattern of residuals.
+- There are no "holes" or "voids" in the symmetry around the 0 line.
+- The residuals can be roughly contained within a rectangle around the 0 line. 
+]
 
 ---
 # Residual vs. fitted plot
 
-For the *p*-values that we computed in the regression analysis to be correct, the residuals **must be normally distributed**
+We can also use use residuals to examine one of the core assumptions we have made in characterizing the relationship between two variables. Namely, that the relationship is best summarized by a straight line (i.e., .red-pink[**linearity**])
 ```{r, echo=F, fig.height=4.5}
 ggplot(who, aes(x = predict, y = resid)) + 
          geom_point() +
@@ -726,10 +722,12 @@ ggplot(who, aes(x = predict, y = resid)) +
     theme_minimal(base_size = 16)
 ```
 
-Key assumption checks for normality:
+.small[
+Key assumption checks for linearity:
 - The residuals "bounce randomly" around the 0 line. 
-- The residuals could be roughly contained within a rectangle around the 0 line. 
-- No one residual "stands out" from the basic random pattern of residuals.
+- There are no "holes" or "voids" in the symmetry around the 0 line.
+- The residuals can be roughly contained within a rectangle around the 0 line.
+]
 
 ---
 # Implementing residual v. fitted
@@ -751,6 +749,7 @@ ggplot(who, aes(x = predict, y = resid)) +
 ```{r, echo=F}
 modelsummary(fit, stars=T,
              gof_omit = "Adj.|AIC|BIC|RMSE|Log",
+             escape=F,
              title = c("Table 2. Estimates of relationship between life expectancy and schooling"),
              coef_rename = c("schooling" = "Yrs. Schooling"),
              notes = c("Cells report coefficients and standard errors."))
@@ -759,7 +758,7 @@ modelsummary(fit, stars=T,
 ---
 # Writing it up II
 
-> .small[An analysis of the residuals from our fitted model suggests that our regression assumptions are reasonably well met and we have appropriately characterized the relationship between schooling and life expectancy. Despite the presence of a few outliers, our residuals are roughly symmetrically distributed around 0. As we note in Appendix Figure A1, our fitted regression does seem to underpredict life expectancy for very low levels of schooling.]
+> .small[An analysis of the residuals from our fitted model suggests that our regression assumption of linearity and residual normality are reasonably well met and we have appropriately characterized the relationship between schooling and life expectancy. As we note in Appendix Figure A1, our fitted regression does seem to underpredict life expectancy for very low levels of schooling; however, generally our residuals are roughly symmetrically distributed around 0.]
 
 ```{r, echo=F, fig.height=4.5}
 ggplot(who, aes(x = predict, y = resid)) + 
@@ -810,12 +809,12 @@ class: middle, inverse
 # To Dos
 
 ### Reading
-- LSWR Chapter 15.1 and 15.2: bivariate regression by **Nov. 21**
+- LSWR Chapter 15.1 and 15.2: bivariate regression by **Nov. 19**
 
 ### Assignments
-- Quiz #5 due **November 27** at 5pm
-- Assignment #4 due **December 2** at 11:59PM
-- Final assignment due **December 11** at 4:59PM
+- Quiz #5 due **November 25** at 12pm (noon)
+- Assignment #4 due Nov. 30 at 11:59PM
+- Final assignment due **December 8** at 11:59PM
 
-### No lab on 11/27 or 11/28! Lab replaces class on 11/26!
+### No lab on 11/25 or 11/26! Lab replaces class on 11/24!
 

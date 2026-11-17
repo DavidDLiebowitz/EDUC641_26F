@@ -114,8 +114,8 @@ names(who_desc) <- c("Schooling (Yrs.)", "Life Expectancy (Yrs.)")
 
 # Remove unnecessary stats and the histogram
 datasummary_skim(who_desc, 
-                 fun_numeric = list(Mean = Mean, SD = SD, Min = Min,  # <- may not want all of these stats
-                                    Median = Median, Max = Max))
+                 fun_numeric = list(Mean = Mean, SD = SD, Minimum = Min,  # <- may not want all of these stats
+                                    Median = Median, Maximum = Max))
 
 # Export the table to Word
 datasummary_skim(who_desc, 
