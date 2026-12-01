@@ -4,10 +4,12 @@
     <title>NHST critiques</title>
     <meta charset="utf-8" />
     <meta name="author" content="David D. Liebowitz" />
-    <script src="EDUC641_17_critiques_files/header-attrs-2.20/header-attrs.js"></script>
+    <script src="EDUC641_17_critiques_files/header-attrs-2.31/header-attrs.js"></script>
     <link href="EDUC641_17_critiques_files/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="EDUC641_17_critiques_files/remark-css-0.0.1/uo.css" rel="stylesheet" />
     <link href="EDUC641_17_critiques_files/remark-css-0.0.1/ki-fonts.css" rel="stylesheet" />
+    <script src="EDUC641_17_critiques_files/kePrint-0.0.1/kePrint.js"></script>
+    <link href="EDUC641_17_critiques_files/lightable-0.0.1/lightable.css" rel="stylesheet" />
     <link rel="stylesheet" href="my_custom.css" type="text/css" />
     <link rel="stylesheet" href="xaringanthemer.css" type="text/css" />
   </head>
@@ -34,16 +36,18 @@ class: center, middle, inverse, title-slide
 # Goals of the unit
 
 - Articulate modern quantitatively-based critiques of the null-hypothesis significance testing (NHST) framework
+- Explain why statistically significant results from low-powered studies tend to exaggerate (and sometimes reverse) true effects
 - Describe strategies to improve replicability and generalizability of quantitative research
 
 ---
 # Critiques of NHST
 
-.large[**Two lines of criticism:**]
+.large[**Three lines of criticism:**]
 
 .large[
-1. Concerns about generalizability and "statistical significance"
-2. A different way of thinking about probability (Bayesian)
+1. Concerns about generalizability
+2. Problems with "statistical significance" (including what it hides about the size and sign of effects)
+3. A different way of thinking about probability (Bayesian)
 ]
 
 ---
@@ -75,7 +79,16 @@ class: middle, inverse
 ---
 # Problems with "significance"
 
-An explosion of [academic](https://www.tandfonline.com/toc/utas20/73/sup1?nav=tocList) and [popular press](https://www.nytimes.com/2015/08/28/science/many-social-science-findings-not-as-strong-as-claimed-study-says.html) attention to the "replication crisis" emerged in the early 2010s. 
+An explosion of [academic](https://www.tandfonline.com/toc/utas20/73/sup1?nav=tocList) and [popular press](https://www.nytimes.com/2015/08/28/science/many-social-science-findings-not-as-strong-as-claimed-study-says.html) attention to the "replication crisis" emerged in the early 2010s.
+
+A landmark example: the Open Science Collaboration&lt;sup&gt;1&lt;/sup&gt; re-ran 100 published psychology studies
+- 97% of the original studies reported "statistically significant" results
+- Only 36% of the replications did
+- On average, replication effect sizes were about **half** as large as the originals
+
+**Remember that last point -- we'll come back to why published effects tend to shrink.**
+
+.footnote[[1] Open Science Collaboration (2015). Estimating the reproducibility of psychological science. *Science, 349*(6251), aac4716.]
 
 
 ---
@@ -90,10 +103,10 @@ An explosion of [academic](https://www.tandfonline.com/toc/utas20/73/sup1?nav=to
   + Incomplete specification of sequence of tests
 - Disagreement as to what "counts" as a replication
   + **In design:** Exact replication, conceptual replication, replication + extension
-  + **In outcome:** 
+  + **In outcome:** (see table)
 ]
 
-&lt;img src="anderson2016.png" width="668" style="display: block; margin: auto;" /&gt;
+&lt;img src="anderson2016.png" alt="" width="668" style="display: block; margin: auto;" /&gt;
 
 .footnote[Anderson, S. &amp; Maxwell, S. (2016). There's more than one way to conduct a replication study: Beyond statistical significance. *Psychological Methods, 21*(1), 1-12.]
 
@@ -137,7 +150,7 @@ The rate of false positives (.red-pink[**Type I errors**]) is equal to your `\(\
 
 If you set the goal at 0.05 (or 0.01 or 0.001), that's what you'll get:
 
-&lt;img src="z_stats.png" width="600" height="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="z_stats.png" alt="" width="600" height="80%" style="display: block; margin: auto;" /&gt;
 
 .footnote[Brodeur, A., Cook, N. &amp; Heyes, A. (2020). Methods matter: p-Hacking and publication bias in causal analysis in economics. *American Economic Review, 110*(11), 3634-3660.]
 
@@ -145,29 +158,31 @@ If you set the goal at 0.05 (or 0.01 or 0.001), that's what you'll get:
 ## What should that distribution be?
 
 .pull-left[
-&lt;img src="z_stats.png" width="600" height="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="z_stats.png" alt="" width="600" height="80%" style="display: block; margin: auto;" /&gt;
 **What we observe**
 ]
 
 .pull-right[
 
 
-&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-5-1.svg" style="display: block; margin: auto;" /&gt;
-`\(H_0\)` false, 10,000 simulations, `\(N=30, \mu=0.2, \sigma=1\)`
+&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-5-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+**What we'd expect:** `\(H_0\)` false, 10,000 simulations, `\(N=30, \mu=0.2, \sigma=1\)`
 ]
+
+.footnote[Note: the published distribution mixes many different studies and true effects; the simulation shows a single design.]
 
 
 ---
 ## Open Science alone won't save us
 
-&lt;img src="pre_reg.png" width="823" style="display: block; margin: auto;" /&gt;
+&lt;img src="pre_reg.png" alt="" width="823" style="display: block; margin: auto;" /&gt;
 
 .footnote[Brodeur, A., Cook, N. Hartley, J. Heyes, A. (2022). Do pre-registration and pre-analysis plans reduce *p*-hacking and publication bias?]
 
 ---
 ## Multiple hypothesis testing dangers
 
-If your goal is to find a "statistically significant" result, you will detect such a relationship 1 out of 20 times (on average).
+When there is truly no relationship ( `\(H_0\)` is true), a test at `\(\alpha = 0.05\)` will still return a "statistically significant" result 1 out of 20 times (on average).
 
 Imagine rolling a die. .blue[What is the probability you roll a 1?]
 
@@ -179,11 +194,16 @@ Imagine rolling a die. .blue[What is the probability you roll a 1?]
 Now, roll it twice, .blue[what is the probability **at least** one of your rolls is a 1?]
 
 --
-`\(1 - (5/6 * 5/6) = 0.306\)`
+`\(1 - (5/6 \times 5/6) = 0.306\)`
 
 --
 
-If you conduct enough tests, you'll detect a relationship eventually.
+Same logic for hypothesis tests. With `\(k\)` independent tests of true nulls, the probability of **at least one** false positive is `\(1 - 0.95^k\)`:
+- 2 tests: `\(1 - 0.95^2 = 0.098\)`
+- 5 tests: `\(1 - 0.95^5 = 0.226\)`
+- 20 tests: `\(1 - 0.95^{20} = 0.642\)`
+
+If you conduct enough tests, you'll "detect" a relationship eventually.
 
 ---
 # One fix
@@ -198,36 +218,190 @@ Take a given `\(\alpha\)`-threshold and "split it" across the entire family of t
 
 Use this new threshold to identify the critical `\(t\)`-statistic given the number of degrees of freedom.
 
-.red[*Other approaches exist! Bonferroni is an extremely conservative one--beware!*]
+.red[*Other approaches exist! Bonferroni is an extremely conservative one--beware!*] .small[Less conservative alternatives include the Holm and Benjamini-Hochberg procedures.]
 ]
 
 .pull-right[
 As tests increase, so do critical `\(t\)`-values:
 
-| # tests | # new `\(\alpha\)` | `\(t\)`-statistic (df = `\(\infty\)`)
+| # tests | per-test `\(\alpha\)` | `\(t\)`-statistic (df = `\(\infty\)`)
 |-------------------------------------------------------------
 | 1 | 0.0500 | 1.96
 | 2 | 0.0250 | 2.24
 | 3 | 0.0167 | 2.39
 | 4 | 0.0125 | 2.50
 | 5 | 0.0100 | 2.58
-| 6 | 0.0083 | 2.64
 | 10| 0.0050 | 2.81
 | 20| 0.0025 | 3.02
-| 50| 0.0010 | 3.29
 |100| 0.0005 | 3.48
 
 ]
 ---
 # Type II error
 
-.red[**Equally important**] as the rate of false positives is the number of false negatives (.red-pink[**Type II errors**]) you're going to get. .blue[**Why do we care about this? Why not just set**] `\(\color{blue}{\alpha = 0.00000001}\)`.blue[?]
+**Equally important** as the rate of false positives is the rate of false negatives (.red-pink[**Type II errors**]) you're going to get. .blue[**Why do we care about this? Why not just set**] `\(\color{blue}{\alpha = 0.00000001}\)`.blue[?]
 
 --
 
-Failure to detect an effect when there is one there is just as important (but more often ignored) of a concern. Under-powered studies (studies that suffer from a high-likelihood of Type II error) have just as much potential to mis-inform us about the relative value of a particular intervention, practice or policy.
+Because the two errors trade off: the harder we make it to reject `\(H_0\)` (smaller `\(\alpha\)`), the more often we will fail to detect effects that really exist (larger `\(\beta\)`, the Type II error rate).
 
-Type II error depends on the magnitude of the effect, the number of observations, the total variation in your variables, and the amount of the variation in the outcome you can explain. 
+Failing to detect an effect that is really there is just as important a concern (but more often ignored). The probability of detecting a true effect is a study's .red-pink[**statistical power**]:
+
+`$$\text{power} = 1 - \beta$$`
+
+Under-powered studies (studies with a high likelihood of Type II error) have just as much potential to mis-inform us about the value of a particular intervention, practice or policy.
+
+Type II error (and therefore power) depends on: your `\(\alpha\)`-threshold, the magnitude of the effect, the number of observations, the total variation in your variables, and the amount of the variation in the outcome you can explain.
+
+---
+## Beyond Type I/II errors
+
+Type I and II errors answer a yes/no question: *is there an effect?* But that's not the end of it. We report an **estimate**, and readers act on its **direction** and **size**.
+
+--
+
+We need to ask two more questions about results that *are* statistically significant:&lt;sup&gt;1&lt;/sup&gt;
+
+.red-pink[**Type S (sign) error:**] probability that a significant estimate has **wrong sign**
+- *e.g., we conclude a program helps, when it actually (slightly) hurts*
+
+.red-pink[**Type M (magnitude) error**]: how many times larger a significant estimate is than the "true" population effect
+- *e.g., we report 0.40 SD when the truth is 0.10 SD (exaggeration ratio = 4)*
+
+.small[Both depend on a **plausible true effect size** from prior research or theory, not from the estimate itself (recall: "weak theory" and "no non-null hypotheses").]
+
+.footnote[[1] Gelman, A. &amp; Carlin, J. (2014). Beyond power calculations: Assessing Type S (sign) and Type M (magnitude) errors. *Perspectives on Psychological Science, 9*(6), 641-651.]
+
+---
+# A demonstration
+
+Lukas Vermeer's [**Type-M and Type-S Simulator**](https://www.lukasvermeer.nl/type-m/) re-runs the same randomized experiment thousands of times.
+
+**The set-up** (think of it in education terms):
+- 1,000 students are randomly assigned to a treatment (e.g., text-message reminders to complete the FAFSA) or control (a study .red-pink[**arm**])
+- 10% of control students complete the outcome
+- The treatment raises the completion rate by some true amount; each replication tests the difference at `\(\alpha = 0.05\)`
+- Some studies are sufficiently powered to detect the "true" effect; others massively underpowered
+
+
+.blue[**In the underpowered scenarios, what do you think will be true of the significant estimates?**]
+
+---
+# Type-S and Type-M errors
+
+&lt;img src="EDUC641_17_critiques_files/figure-html/typem-sim-1.svg" alt="" style="display: block; margin: auto;" /&gt;
+
+.small[Dashed line = true effect. Each panel = 10,000 replications of the same experiment.]
+
+---
+# What the simulation tells us
+
+&lt;table class="table" style="font-size: 16px; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:left;"&gt; Scenario &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; True effect &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Power &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Avg. significant estimate &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Type M (exaggeration) &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Type S (wrong sign) &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Massively overpowered &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.100 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.99 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.100 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 1.0 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.00 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Properly powered &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.059 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.79 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.067 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 1.1 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.00 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Somewhat underpowered &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.025 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.23 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.051 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 2.0 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.00 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Massively underpowered &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.001 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.05 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.044 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 43.7 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.43 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+
+
+- When power is low, an estimate can only clear the significance bar if it is **much larger** than the true effect (or, by luck, has the wrong sign). The significance filter *creates* the exaggeration.
+- Our earlier simulation ( `\(N=30, \mu=0.2\)` ) had power of about 0.18; its significant estimates averaged **2.3 times** the true effect.
+- Intersect this with **publication bias** (slide 8) and "Houston, we have a problem!"
+- This is one reason replication effect sizes average about half the originals, and why "surprising" findings so often shrink.
+
+--
+
+You can play around with Vermeer's [**Type-M and Type-S Simulator**](https://www.lukasvermeer.nl/type-m/).
+
+---
+# In education terms
+
+Typical effects of education interventions are modest: many well-designed studies find effects around 0.10 SD or smaller&lt;sup&gt;1&lt;/sup&gt;. Suppose the true effect in your study is **0.10 SD**:
+
+&lt;table class="table" style="font-size: 18px; margin-left: auto; margin-right: auto;"&gt;
+ &lt;thead&gt;
+  &lt;tr&gt;
+   &lt;th style="text-align:center;"&gt; Students per arm &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Power &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Type S (wrong sign) &lt;/th&gt;
+   &lt;th style="text-align:center;"&gt; Type M (exaggeration) &lt;/th&gt;
+  &lt;/tr&gt;
+ &lt;/thead&gt;
+&lt;tbody&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 50 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.08 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.089 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 4.8 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 400 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.29 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.001 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 1.8 &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+   &lt;td style="text-align:center;"&gt; 1,600 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.81 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 0.000 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 1.1 &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+A typical benchmark for appropriately powered studies `\((1-\beta)\)` is **0.80.**
+
+
+.footnote[[1] Kraft, M. A. (2020). Interpreting effect sizes of education interventions. *Educational Researcher, 49*(4), 241-253.]
+
+---
+# What to do about it
+
+- **When reading research:** be skeptical of large, statistically significant effects from small studies, especially surprising ones
+- **Before collecting data:** conduct a *design analysis*; what power, Type S and Type M errors would you expect, given a **plausible** effect size drawn from prior research (not the effect you hope to find)?
+- **When reporting:** focus on estimates and their uncertainty (confidence intervals), rather than "significant/not significant" (more in EDUC 643)
+- **Simulation is your friend:** everything on the last few slides came from a few lines of R code that re-run a hypothetical study thousands of times
 
 ---
 ## Other data/analysis challenges
@@ -249,7 +423,7 @@ Take the "Many Analysts"&lt;sup&gt;1&lt;/sup&gt; project in which 29 teams used 
 ## Other data/analysis challenges
 
 .small[Never **EVER** use Excel to read in your data]
-&lt;img src="gene_name.png" width="440" style="display: block; margin: auto;" /&gt;
+&lt;img src="gene_name.png" alt="" width="45%" style="display: block; margin: auto;" /&gt;
 
 --
 .small[More importantly, without being able to observe researcher decisions in their code, we can't assess the reasonableness of choices and the potential for replication. .red-pink[**We need to learn how to code and not just point-and-click for Open Science.**]]
@@ -284,16 +458,17 @@ Assume that we find that average national life expectancy is significantly great
 
 .purple[**Only D on the previous slide is correct, yet all of these are commonly expressed in the scientific literature!**]
 
-In frequentist statistics, we establish an **objective decision rule**: if our observed data has less than a 5 percent chance of occurring (or less than 1% or less than 0.1% or less than 10%) due to sampling idiosyncrasy, we will conclude that the observed relationship in the sample represents a true relationship in the population. 
+In frequentist statistics, we establish an **objective decision rule**: if data at least as extreme as ours would occur less than 5 percent of the time (or 1%, or 0.1%, or 10%) *if the null hypothesis were true*, we reject the null hypothesis.
 
 .small[
-- Once we set a threshold (an `\(\alpha\)`-theshold), we are making a binary decision about significance and non-significance
-- Relationships are *NOT* "more" or "less" significant&lt;sup&gt;1&lt;/sup&gt; 
- + In fact, the distribution of *p*-values under the null hypothesis is a uniform one; thus, it's not correct to describe observed vs. expected probabilities in relationship to each other (e.g., a *p*-value of 0.01 is **not** three times less likely than a *p*-value of 0.03). 
+- Once we set a threshold (an `\(\alpha\)`-threshold), we are making a binary decision about significance and non-significance
+- Relationships are *NOT* "more" or "less" significant&lt;sup&gt;1&lt;/sup&gt;
+  + When the null is true, *p*-values are uniformly distributed: So under `\(H_0\)`, `\(p&lt;0.01\)` happens 1% of the time and `\(p&lt;0.03\)` happens 3% of the time. That is all a *p*-value tells us.
+  + It does **not** follow that *p*=0.01 is "three times stronger" evidence of an effect than *p*=0.03. How strongly a result supports a real effect also depends on how likely the data would be *if there were an effect* which depends on effect size and power.
 - This has become such an issue that in 2016, the American Statistical Association released a [statement](https://amstat.tandfonline.com/doi/pdf/10.1080/00031305.2016.1154108) touching on many of these issues, and a subset of committee members explicitly recommended to not use the term ["statistically significant"](https://www.tandfonline.com/doi/full/10.1080/00031305.2019.1583913)
 ]
 
-.footnote[[1] This is the classical/standard way of thinking about inference. More recently, scholars have begun to question this way of thinking and consider this sort of comparison appropriate.]
+.footnote[[1] This is the classical view. Some scholars now argue that *p*-values can be treated as a continuous measure of evidence, rather than only as a binary decision rule.]
 
 --
 - .small[Many of these concerns relate to different ways of thinking about probability...]
@@ -305,12 +480,13 @@ In frequentist statistics, we establish an **objective decision rule**: if our o
 
 **Two common ways to think about probability: the long-run view (frequentist) and priors (Bayesian)**
 
-- **Frequentist:**
-- With a known long-run outcome (e.g., a fair coin comes up heads half the time), we can consider the likelihood of a given short-run event
- + A coin flipped twice will come up Heads both times with a probability of 0.25 (fairly likely); but a coin flipped 20 times will come up Heads every time with a probability of 0.000000095 (very unlikely)
- + In the short-run, you can expect some variability, but in the long run, it will converge to the known distribution
+- **Frequentist:** probability is the long-run frequency of an event
+  + With a known long-run outcome (e.g., a fair coin comes up heads half the time), we can consider the likelihood of a given short-run event
+  + A coin flipped twice will come up Heads both times with a probability of 0.25 (fairly likely); but a coin flipped 20 times will come up Heads every time with a probability of 0.00000095 (very unlikely)
+  + In the short-run, you can expect some variability, but in the long run, it will converge to the known distribution
+- **Bayesian:** probability is a degree of belief, which we update as data arrive
 
-&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-8-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-8-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Probability and testing `\(H_{0}\)`
@@ -319,7 +495,7 @@ We are asking how likely is it that we observe event X happening with Y frequenc
 
 .blue[**Imagine you were handed a coin and asked to determine whether it was weighted to one side. How certain would you be after 50 flips?**]
 
-&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-9-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-9-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Probability and testing `\(H_{0}\)`
@@ -328,7 +504,7 @@ We are asking how likely is it that we observe event X happening with Y frequenc
 
 .blue[**Imagine you were handed a coin and asked to determine whether it was weighted to one side. How certain would you be after 200 flips?**]
 
-&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-10-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-10-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 ---
 # Probability and testing `\(H_{0}\)`
@@ -337,19 +513,19 @@ We are asking how likely is it that we observe event X happening with Y frequenc
 
 .blue[**Imagine you were handed a coin and asked to determine whether it was weighted to one side. How certain would you be after 2000 flips?**]
 
-&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-11-1.svg" style="display: block; margin: auto;" /&gt;
+&lt;img src="EDUC641_17_critiques_files/figure-html/unnamed-chunk-11-1.svg" alt="" style="display: block; margin: auto;" /&gt;
 
 
 ---
 # Problems with probability
 
-In frequentist statistics, we assume that the null hypothesis has as good a chance as any other hypothesis at being true, and we then test how likely we are to observe the data as we see them when the null is actually true...**but is this the right framework???**
+In frequentist statistics, we ask how likely we would be to observe data like ours if the null were actually true. That calculation ignores how plausible the hypothesis was to begin with...**but is this the right framework???**
 
 How believable are the following findings?
 - People who wear glasses are more likely to be empathetic `\((p = 0.023)\)`
 - Medical doctors have fewer close relationships than those in other professions `\((p = 0.007)\)`
 - People who engage in [power posing](https://www.nytimes.com/2017/10/18/magazine/when-the-revolution-came-for-amy-cuddy.html) experience increased testosterone `\((p = 0.045)\)` (*a real paper*)
-- Asking insurance customers to sign an [honesty pledge](https://www.nytimes.com/2023/06/24/business/economy/francesca-gino-harvard-dishonesty.html) at the beginning (compared to the end) of a policy review form led to more truthful reporting of driving habits `\((p&lt;0.001)\)` (*a real, very contested paper*)
+- Asking insurance customers to sign an [honesty pledge](https://www.nytimes.com/2023/06/24/business/economy/francesca-gino-harvard-dishonesty.html) at the beginning (compared to the end) of a policy review form led to more truthful reporting of driving habits `\((p&lt;0.001)\)` (*a real, retracted paper*)
 
 
 --
@@ -390,14 +566,14 @@ Not surprisingly, I've updated my beliefs and now think there is a greater-than-
 
 --
 
-- Inferential statisticians (and applied researchers like yourselves) make statements like, "the chance we would observe differences between the treatment and control as large as the ones we did when there was actually no effect is less than 5%"
+- Frequentist statisticians (and applied researchers like yourselves) make statements like, "the chance we would observe differences between the treatment and control as large as the ones we did when there was actually no effect is less than 5%"
 - Bayesian statisticians (and applied researchers like yourselves) make statements like, "the chance that the treatment is more effective than the control is 92%"
 
 ---
 # An applied example
 
 .pull-left[
-University instructors are appraised based (in part) on student evaluations. [Fraile &amp; Bausch-Morrell (2010)](https://link.springer.com/article/10.1007%2Fs10734-014-9823-0) collected data on these evaluations over two years.
+University instructors are appraised based (in part) on student evaluations. [Fraile &amp; Bosch-Morell (2015)](https://link.springer.com/article/10.1007%2Fs10734-014-9823-0) collected data on these evaluations over two years.
 
 They use the sample estimates from the first year of data, to estimate instructor evaluation ratings in the second year -- *given their prior evaluation ratings*.
 
@@ -405,7 +581,7 @@ The range of the Bayesian estimates for the Year 2 student evaluation ratings is
 ]
 
 .pull-right[
-&lt;img src="freqBayes.jpg" width="1168" style="display: block; margin: auto;" /&gt;
+&lt;img src="freqBayes.jpg" alt="" width="1168" style="display: block; margin: auto;" /&gt;
 ]
 
 ---
@@ -414,7 +590,7 @@ The range of the Bayesian estimates for the Year 2 student evaluation ratings is
 
 
 
-```r
+``` r
 bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
                   prior=normal(3, 1), prior_intercept = normal(54, 4))
 ```
@@ -423,8 +599,8 @@ bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
 #&gt; 
 #&gt; SAMPLING FOR MODEL 'continuous' NOW (CHAIN 1).
 #&gt; Chain 1: 
-#&gt; Chain 1: Gradient evaluation took 0 seconds
-#&gt; Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0 seconds.
+#&gt; Chain 1: Gradient evaluation took 7.1e-05 seconds
+#&gt; Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 0.71 seconds.
 #&gt; Chain 1: Adjust your expectations accordingly!
 #&gt; Chain 1: 
 #&gt; Chain 1: 
@@ -441,15 +617,15 @@ bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
 #&gt; Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #&gt; Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 #&gt; Chain 1: 
-#&gt; Chain 1:  Elapsed Time: 0.051 seconds (Warm-up)
-#&gt; Chain 1:                0.05 seconds (Sampling)
-#&gt; Chain 1:                0.101 seconds (Total)
+#&gt; Chain 1:  Elapsed Time: 0.067 seconds (Warm-up)
+#&gt; Chain 1:                0.062 seconds (Sampling)
+#&gt; Chain 1:                0.129 seconds (Total)
 #&gt; Chain 1: 
 #&gt; 
 #&gt; SAMPLING FOR MODEL 'continuous' NOW (CHAIN 2).
 #&gt; Chain 2: 
-#&gt; Chain 2: Gradient evaluation took 0 seconds
-#&gt; Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0 seconds.
+#&gt; Chain 2: Gradient evaluation took 1.2e-05 seconds
+#&gt; Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 0.12 seconds.
 #&gt; Chain 2: Adjust your expectations accordingly!
 #&gt; Chain 2: 
 #&gt; Chain 2: 
@@ -466,15 +642,15 @@ bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
 #&gt; Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #&gt; Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
 #&gt; Chain 2: 
-#&gt; Chain 2:  Elapsed Time: 0.041 seconds (Warm-up)
-#&gt; Chain 2:                0.052 seconds (Sampling)
-#&gt; Chain 2:                0.093 seconds (Total)
+#&gt; Chain 2:  Elapsed Time: 0.054 seconds (Warm-up)
+#&gt; Chain 2:                0.062 seconds (Sampling)
+#&gt; Chain 2:                0.116 seconds (Total)
 #&gt; Chain 2: 
 #&gt; 
 #&gt; SAMPLING FOR MODEL 'continuous' NOW (CHAIN 3).
 #&gt; Chain 3: 
-#&gt; Chain 3: Gradient evaluation took 0 seconds
-#&gt; Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0 seconds.
+#&gt; Chain 3: Gradient evaluation took 1.1e-05 seconds
+#&gt; Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 0.11 seconds.
 #&gt; Chain 3: Adjust your expectations accordingly!
 #&gt; Chain 3: 
 #&gt; Chain 3: 
@@ -491,15 +667,15 @@ bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
 #&gt; Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #&gt; Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
 #&gt; Chain 3: 
-#&gt; Chain 3:  Elapsed Time: 0.053 seconds (Warm-up)
-#&gt; Chain 3:                0.047 seconds (Sampling)
-#&gt; Chain 3:                0.1 seconds (Total)
+#&gt; Chain 3:  Elapsed Time: 0.063 seconds (Warm-up)
+#&gt; Chain 3:                0.076 seconds (Sampling)
+#&gt; Chain 3:                0.139 seconds (Total)
 #&gt; Chain 3: 
 #&gt; 
 #&gt; SAMPLING FOR MODEL 'continuous' NOW (CHAIN 4).
 #&gt; Chain 4: 
-#&gt; Chain 4: Gradient evaluation took 0 seconds
-#&gt; Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0 seconds.
+#&gt; Chain 4: Gradient evaluation took 1.7e-05 seconds
+#&gt; Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 0.17 seconds.
 #&gt; Chain 4: Adjust your expectations accordingly!
 #&gt; Chain 4: 
 #&gt; Chain 4: 
@@ -516,15 +692,15 @@ bayes &lt;- stan_glm(life_expectancy ~ schooling, data = who,
 #&gt; Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #&gt; Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
 #&gt; Chain 4: 
-#&gt; Chain 4:  Elapsed Time: 0.045 seconds (Warm-up)
-#&gt; Chain 4:                0.054 seconds (Sampling)
-#&gt; Chain 4:                0.099 seconds (Total)
+#&gt; Chain 4:  Elapsed Time: 0.067 seconds (Warm-up)
+#&gt; Chain 4:                0.081 seconds (Sampling)
+#&gt; Chain 4:                0.148 seconds (Total)
 #&gt; Chain 4:
 ```
 ---
 # With our data
 
-```r
+``` r
 print(bayes)
 ```
 
@@ -558,7 +734,7 @@ print(bayes)
 3. Difficulty in finding informative prior
 4. Disputes over value of uninformative priors
 5. Similarity in results across approaches
-6. Stasis
+6. Disciplinary inertia (training, software, and reviewer norms built around NHST)
 ]
 
 .large[.red[**Much more complexity to be explored in another course**]]
@@ -572,6 +748,7 @@ So where does all this leave us? Some recommendations for moving forward:
  - Replication studies
  - Systematic reviews/meta-analysis
  - Focus on *confidence intervals* and *magnitude* of effects (**more in EDUC 643**)
+ - Design analysis: consider power, Type S and Type M errors using plausible effect sizes
 
 2. Open Science
  - Pre-registration (REES, OSF, etc.)
@@ -593,17 +770,18 @@ class: middle, inverse
 ---
 # Goals of the unit
 
-- Articulate modern critiques of null-hypothesis significance testing framework
+- Articulate modern quantitatively-based critiques of the null-hypothesis significance testing (NHST) framework
+- Explain why statistically significant results from low-powered studies tend to exaggerate (and sometimes reverse) true effects
 - Describe strategies to improve replicability and generalizability of quantitative research
 
 ---
 # To Dos
 
 ### Final project 
-Due Dec. 11, 4:59pm
+Due Dec. 8, 11:59pm
 
 ### Re-submission
-Assignments &lt;13, resubmissions due on Canvas 12/6 at 5pm
+Assignments &lt;13, resubmissions due on Canvas 12/4 at 5pm
 
 ### End-of-term SES
 
@@ -614,9 +792,9 @@ Assignments &lt;13, resubmissions due on Canvas 12/6 at 5pm
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
 <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
 <script>var slideshow = remark.create({
-"highlightStyle": "github",
-"highlightLines": true,
-"countIncrementalSlides": false
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
 });
 if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
   window.dispatchEvent(new Event('resize'));

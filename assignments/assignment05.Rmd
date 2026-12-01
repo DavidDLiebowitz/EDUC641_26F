@@ -17,7 +17,7 @@ The purpose of this assignment is to practice the concepts and vocabulary we hav
 
 ### Submission Requirements
 
-Please upload the below two files on Canvas by **December 11th at 4:59pm**:  
+Please upload the below two files on Canvas by **December 8th at 11:59pm**:  
 
 1. An .html, .doc(x) or .pdf file that includes your typed responses (in your own words and not identical to anybody else's except your partner), tables, and/or figures to the problems
 2. The .Rmd or .R file that you used to render the tables and figures in the above html/pdf. 
@@ -45,7 +45,7 @@ Inspired by Kraft et al., we examine whether and to what extent having a school-
 
 **REQUIRED**:
 
-1. Is there a relationship between having a school-based mentor and earning an overall high-school GPA above 3.0?
+1. Is there a relationship between having a school-based mentor and earning an overall high-school GPA equal to or above 3.0?
 
 **PICK ONE (1)**:
 

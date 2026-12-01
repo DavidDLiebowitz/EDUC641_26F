@@ -112,14 +112,13 @@ Key:
 
 Final assignment 
 
-Deadline: December 11, 4:59pm
+Deadline: December 8, 11:59pm
 
-<!--
 Download: 
 [html file](./assignments/assignment05.html) | [ah01.csv dataset](./data/ah01.csv); [ah02.csv dataset](./data/ah02.csv) 
 
 Key:
--->
+
 
 
 

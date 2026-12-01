@@ -184,9 +184,6 @@ Lecture slides:
 - R code: [R script](./slides/EDUC641_13_code.R)
 - Lab activities: [Week 7 Lab](./labs/Lab7.docx)
 
-<!--
- | [Week 8 Lab](./labs/Lab8.docx)
--->
 
 Assignment 4: 
 
@@ -204,20 +201,18 @@ Assignment 4:
 Objectives:
 
 - Articulate modern critiques of null-hypothesis significance testing framework
+- Explain why statistically significant results from low-powered studies tend to exaggerate (and sometimes reverse) true effects
 - Describe strategies to improve replicability and generalizability of quantitative research
 
 Lecture slides:
 
-<!--
 - Classes 17-18 (12/1 & 12/4): [html](./slides/EDUC641_17_critiques.html) | [pdf](./slides/EDUC641_17_critiques.pdf)
 - Data management cheat sheet: [html](data_management.html) 
--->
+
 
 ## Final Assignment
 
 * Due December 8 at 11:59pm
 
-<!--
 - [html file](./assignments/assignment05.html)
 - [ah01.csv](./data/ah01.csv) | [ah02.csv](./data/ah02.csv)
--->
