@@ -2,7 +2,7 @@
 # EDUC 641 Assignment 4 Key 
 ## David Liebowitz, Claire Zhang, Havisha Khurana, Brittany Spinner
 ### First created: 8/1/21
-### Last update: 12/3/24
+### Last update: 12/2/26
 ### Inputs: cont.csv
 ### Purpose: load in data, understand structure, conduct descriptive analysis
 ##########################################################################################
@@ -37,12 +37,14 @@ pd$treat <- factor(pd$treat,
 # Numeric variables
 datasummary_skim(pd,
                  fun_numeric = list(Mean = Mean, SD = SD),
-                 output = "Assignments/keys/table1.docx")
+                 output = "flextable") %>%
+                   flextable::save_as_docx(path = "Assignments/keys/table1.docx")
 
 # Can do continuous and categorical variables separately
 datasummary_skim(pd,
                  type = "categorical",
-                 output = "Assignments/keys/table1a.docx")
+                 output = "flextable") %>%
+                      flextable::save_as_docx(path = "Assignments/keys/table1a.docx")
 
 # Could also do it this way to show vocabulary and coursework by treatment status
 datasummary_balance(~ treat,
